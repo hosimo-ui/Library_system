@@ -1,0 +1,54 @@
+# ============================================================================
+# 校园图书借阅管理系统 —— Prometheus 监控配置
+# ============================================================================
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: production
+    service: library-system
+
+# Alertmanager 告警规则
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+# 告警规则文件
+rule_files:
+  - "alerts/*.yml"
+
+# 抓取目标
+scrape_configs:
+
+  # ---- FastAPI 应用指标 ----
+  - job_name: "library-api"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8000"]
+        labels:
+          component: "api"
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: "library-api-${1}"
+
+  # ---- Nginx 指标 ----
+  - job_name: "library-nginx"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["nginx:9113"]
+        labels:
+          component: "reverse-proxy"
+
+  # ---- Redis 指标 ----
+  - job_name: "library-redis"
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+        labels:
+          component: "cache"
+
+  # ---- Prometheus 自身 ----
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

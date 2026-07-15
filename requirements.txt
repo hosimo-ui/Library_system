@@ -1,0 +1,51 @@
+# ============================================================================
+# 校园图书借阅管理系统 —— Python 依赖清单
+# ============================================================================
+# 安装命令：pip install -r requirements.txt
+# 说明：此文件与 pyproject.toml 保持同步，供习惯 pip 的开发者使用
+# ============================================================================
+
+# ---- Web 框架 ----
+fastapi>=0.104.0,<0.110.0
+uvicorn[standard]>=0.24.0
+starlette>=0.36.0
+python-multipart>=0.0.6
+
+# ---- 管理后台 UI ----
+fastapi-amis-admin>=0.6.0
+
+# ---- ORM & 数据库 ----
+sqlmodel>=0.0.14,<0.0.35
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# ---- 模板引擎 ----
+jinja2>=3.0.0
+
+# ---- 数据校验 ----
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# ---- 认证 & 安全 ----
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.6
+
+# ---- 异步支持 ----
+aiofiles>=0.17.0
+httpx>=0.24.0
+
+# ---- 数据库迁移 ----
+alembic>=1.12.0
+
+# ---- 监控 & 日志 ----
+prometheus-client>=0.17.0
+loguru>=0.7.0
+
+# ---- 开发工具（可选） ----
+# pytest>=7.4.0
+# pytest-asyncio>=0.21.0
+# pytest-cov>=4.1.0
+# ruff>=0.1.0
+# mypy>=1.7.0
+# pre-commit>=3.5.0

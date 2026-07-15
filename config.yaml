@@ -1,0 +1,111 @@
+# ============================================================================
+# 校园图书借阅管理系统 —— 应用配置文件（YAML）
+# ============================================================================
+# 此文件定义业务逻辑相关的静态配置项。
+# 环境相关变量（密钥、端口等）请在 .env 中配置。
+# ============================================================================
+
+# ------------------------------------------------------------------
+# 系统基础信息
+# ------------------------------------------------------------------
+system:
+  name: "校园图书借阅管理系统"
+  version: "1.0.0"
+  description: "基于 FastAPI + Amis 的现代化图书管理后台"
+  language: zh_CN
+  timezone: Asia/Shanghai
+
+# ------------------------------------------------------------------
+# 管理后台 UI 配置（Amis 主题）
+# ------------------------------------------------------------------
+admin:
+  title: "校园图书借阅管理系统"
+  theme: cxd                    # cxd | antd | dark | ang
+  primary_color: "#1890ff"      # 科技蓝主色调
+  logo_url: "/static/logo.png"
+  favicon_url: "/static/favicon.ico"
+
+# ------------------------------------------------------------------
+# 数据库配置
+# ------------------------------------------------------------------
+database:
+  engine: sqlite                 # sqlite | postgresql | mysql
+  sqlite:
+    path: "data/library.db"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "library"
+    schema: "public"
+
+# ------------------------------------------------------------------
+# 图书业务规则
+# ------------------------------------------------------------------
+library:
+  # 借阅规则
+  borrow:
+    max_borrow_days: 30         # 单次借阅最长天数
+    max_borrow_books: 5         # 每人最多同时借阅本数
+    overdue_fine_per_day: 0.5   # 逾期罚款（元/天）
+    allow_renewal: true         # 是否允许续借
+    max_renewal_times: 2        # 最多续借次数
+
+  # 图书状态自动计算
+  status:
+    auto_compute: true
+    values:
+      - "在库"
+      - "已借罄"
+      - "遗失"
+      - "损坏维修中"
+
+  # ISBN 校验
+  isbn:
+    validate_format: true
+    allow_duplicate: false
+
+# ------------------------------------------------------------------
+# 日志配置
+# ------------------------------------------------------------------
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-8s | %(name)s:%(lineno)d | %(message)s"
+  handlers:
+    console:
+      enabled: true
+      level: DEBUG
+    file:
+      enabled: true
+      path: "logs/app.log"
+      max_bytes: 10485760       # 10 MB
+      backup_count: 5
+    syslog:
+      enabled: false
+      host: "localhost"
+      port: 514
+
+# ------------------------------------------------------------------
+# 监控与告警
+# ------------------------------------------------------------------
+monitoring:
+  prometheus:
+    enabled: true
+    metrics_path: "/metrics"
+    port: 9090
+  health_check:
+    enabled: true
+    path: "/health"
+
+# ------------------------------------------------------------------
+# 安全配置
+# ------------------------------------------------------------------
+security:
+  cors:
+    origins: ["*"]
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60
+  password_policy:
+    min_length: 6
+    require_special_char: false

@@ -1,0 +1,78 @@
+# ============================================================================
+# Git 忽略规则
+# ============================================================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+env/
+*.whl
+
+# ---- 环境变量（包含敏感信息） ----
+.env
+.env.local
+.env.production
+
+# ---- 数据库文件 ----
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+
+# ---- 日志 ----
+*.log
+logs/
+*.log.*
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---- Docker ----
+docker-compose.override.yml
+
+# ---- 上传文件 ----
+uploads/
+media/
+
+# ---- 测试覆盖率 ----
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.pytest_cache/
+
+# ---- 类型检查 ----
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ---- 包管理 ----
+Pipfile.lock
+poetry.lock
+
+# ---- 临时文件 ----
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*

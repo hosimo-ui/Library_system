@@ -1,0 +1,496 @@
+/**
+ * 校园图书借阅管理系统 —— 科技蓝主题样式
+ * ==========================================
+ * 主色调：#1890ff
+ * 设计风格：清爽、现代、蓝色主调
+ * 包含：渐变色、圆角、阴影、微交互动效
+ */
+
+/* =====================================================================
+ * 1. CSS 变量定义 —— 科技蓝调色板
+ * ===================================================================== */
+:root {
+    --blue-primary: #1890ff;
+    --blue-light: #40a9ff;
+    --blue-lighter: #69c0ff;
+    --blue-lightest: #91d5ff;
+    --blue-bg: #e6f7ff;
+    --blue-bg-hover: #f0f8ff;
+    --blue-dark: #096dd9;
+    --blue-darker: #0050b3;
+    --blue-deep: #002766;
+
+    --page-bg: #f0f2f5;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --card-shadow-hover: 0 4px 12px rgba(24, 144, 255, 0.15);
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --border-radius: 8px;
+    --border-radius-sm: 6px;
+}
+
+/* =====================================================================
+ * 2. 页面基础
+ * ===================================================================== */
+body {
+    background: var(--page-bg) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* =====================================================================
+ * 3. 顶部导航栏 —— 深蓝渐变
+ * ===================================================================== */
+.cxd-Layout-headerBar,
+.cxd-App-header {
+    background: linear-gradient(135deg, #001d5a 0%, #002766 30%, #1890ff 100%) !important;
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3) !important;
+    border-bottom: none !important;
+}
+
+/* 导航栏文字白色 */
+.cxd-Layout-headerBar .cxd-Layout-brand,
+.cxd-App-header a,
+.cxd-App-header span,
+.cxd-App-header .cxd-TplField {
+    color: #ffffff !important;
+}
+
+/* 头部品牌名 */
+.cxd-App-header .cxd-App-brandName {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+/* =====================================================================
+ * 4. 侧边栏菜单
+ * ===================================================================== */
+.cxd-Layout-aside,
+.cxd-App-aside {
+    background: #ffffff !important;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 菜单项默认状态 */
+.cxd-Menu-item,
+.cxd-App-aside .cxd-Menu-item {
+    border-radius: 6px;
+    margin: 2px 8px;
+    transition: all var(--transition-normal);
+}
+
+/* 菜单项 hover */
+.cxd-Menu-item:hover,
+.cxd-App-aside .cxd-Menu-item:hover {
+    background: var(--blue-bg-hover) !important;
+    color: var(--blue-primary) !important;
+}
+
+/* 菜单项激活状态 */
+.cxd-Menu-item.is-active,
+.cxd-App-aside .cxd-Menu-item.is-active {
+    background: linear-gradient(90deg, #e6f7ff 0%, #ffffff 100%) !important;
+    border-left: 3px solid var(--blue-primary) !important;
+    color: var(--blue-primary) !important;
+    font-weight: 600;
+}
+
+/* =====================================================================
+ * 5. 按钮系统
+ * ===================================================================== */
+
+/* ---- 主按钮（蓝色渐变 + 微动效） ---- */
+.cxd-Button--primary {
+    background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%) !important;
+    border: none !important;
+    border-radius: var(--border-radius-sm) !important;
+    box-shadow: 0 2px 4px rgba(24, 144, 255, 0.3) !important;
+    color: #ffffff !important;
+    transition: all var(--transition-normal) !important;
+}
+
+.cxd-Button--primary:hover {
+    background: linear-gradient(135deg, #40a9ff 0%, #69c0ff 100%) !important;
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.45) !important;
+    transform: translateY(-1px);
+}
+
+.cxd-Button--primary:active {
+    background: linear-gradient(135deg, #096dd9 0%, #1890ff 100%) !important;
+    box-shadow: 0 1px 2px rgba(24, 144, 255, 0.2) !important;
+    transform: translateY(0);
+}
+
+/* ---- 默认按钮（蓝色描边） ---- */
+.cxd-Button--default {
+    border-color: var(--blue-primary) !important;
+    color: var(--blue-primary) !important;
+    border-radius: var(--border-radius-sm) !important;
+    transition: all var(--transition-normal) !important;
+    background: #ffffff !important;
+}
+
+.cxd-Button--default:hover {
+    color: var(--blue-light) !important;
+    border-color: var(--blue-light) !important;
+    background: var(--blue-bg) !important;
+}
+
+/* ---- 链接按钮 ---- */
+.cxd-Button--link {
+    color: var(--blue-primary) !important;
+    transition: color var(--transition-fast);
+}
+
+.cxd-Button--link:hover {
+    color: var(--blue-light) !important;
+}
+
+/* 危险按钮 */
+.cxd-Button--danger {
+    background: #ff4d4f !important;
+    border: none !important;
+    border-radius: var(--border-radius-sm) !important;
+}
+
+/* =====================================================================
+ * 6. 表格
+ * ===================================================================== */
+
+/* ---- 表头 —— 浅蓝渐变 ---- */
+.cxd-Table thead th,
+.cxd-Table-table > thead > tr > th,
+.cxd-Crud thead th {
+    background: linear-gradient(180deg, #e6f7ff 0%, #d6efff 100%) !important;
+    color: var(--blue-darker) !important;
+    font-weight: 600;
+    border-bottom: 2px solid var(--blue-primary) !important;
+    padding: 12px 10px !important;
+    font-size: 13px;
+}
+
+/* ---- 行 hover 高亮 + 左侧蓝色指示条 ---- */
+.cxd-Table tbody tr:hover,
+.cxd-Table-table > tbody > tr:hover,
+.cxd-Crud tbody tr:hover {
+    background: var(--blue-bg-hover) !important;
+    transition: background var(--transition-fast);
+    box-shadow: inset 3px 0 0 var(--blue-primary);
+}
+
+/* ---- 斑马纹 ---- */
+.cxd-Table tbody tr:nth-child(even),
+.cxd-Table-table > tbody > tr:nth-child(even) {
+    background: #fafcff;
+}
+
+/* ---- 表格边框 ---- */
+.cxd-Table,
+.cxd-Table-table {
+    border-color: #e8eaed !important;
+}
+
+/* ---- 单元格 ---- */
+.cxd-Table td,
+.cxd-Table-table td {
+    border-color: #f0f0f0 !important;
+}
+
+/* =====================================================================
+ * 7. 表单
+ * ===================================================================== */
+
+/* 输入框聚焦 —— 蓝色光晕 */
+.cxd-TextControl-input:focus,
+.cxd-FormControl input:focus,
+.cxd-FormControl select:focus,
+.cxd-FormControl textarea:focus,
+.cxd-Select input:focus,
+.cxd-InputText input:focus {
+    border-color: var(--blue-primary) !important;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+    outline: none !important;
+    transition: all var(--transition-normal);
+}
+
+/* 输入框 hover */
+.cxd-TextControl-input:hover,
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--blue-light) !important;
+}
+
+/* 表单标签 */
+.cxd-Form-label {
+    color: #333 !important;
+    font-weight: 500;
+}
+
+/* =====================================================================
+ * 8. 搜索框
+ * ===================================================================== */
+.cxd-SearchBox input:focus,
+.cxd-SearchBox-input:focus {
+    border-color: var(--blue-primary) !important;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.15) !important;
+}
+
+/* =====================================================================
+ * 9. 分页
+ * ===================================================================== */
+.cxd-Pagination .is-active,
+.cxd-Pagination-item.is-active {
+    background: var(--blue-primary) !important;
+    border-color: var(--blue-primary) !important;
+    color: #ffffff !important;
+}
+
+.cxd-Pagination-item:hover {
+    border-color: var(--blue-light) !important;
+    color: var(--blue-light) !important;
+}
+
+/* =====================================================================
+ * 10. 卡片
+ * ===================================================================== */
+.cxd-Card {
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--card-shadow) !important;
+    border: 1px solid #e8eaed !important;
+    transition: all var(--transition-normal);
+}
+
+.cxd-Card:hover {
+    box-shadow: var(--card-shadow-hover) !important;
+    border-color: var(--blue-lightest) !important;
+}
+
+/* 卡片标题 */
+.cxd-Card-title {
+    color: var(--blue-darker) !important;
+    font-weight: 600;
+}
+
+/* =====================================================================
+ * 11. 面板
+ * ===================================================================== */
+.cxd-Panel {
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.cxd-Panel-heading {
+    background: linear-gradient(180deg, #fafcff 0%, #f0f2f5 100%) !important;
+    border-bottom: 1px solid #e8eaed !important;
+}
+
+/* =====================================================================
+ * 12. 标签 / Badge —— 用于图书状态
+ * ===================================================================== */
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    transition: all var(--transition-fast);
+}
+
+.tag-success {
+    background: #f6ffed;
+    color: #52c41a;
+    border: 1px solid #b7eb8f;
+}
+
+.tag-danger {
+    background: #fff2f0;
+    color: #ff4d4f;
+    border: 1px solid #ffccc7;
+}
+
+.tag-info {
+    background: var(--blue-bg);
+    color: var(--blue-primary);
+    border: 1px solid var(--blue-lightest);
+}
+
+.tag-warning {
+    background: #fff7e6;
+    color: #fa8c16;
+    border: 1px solid #ffd591;
+}
+
+/* ---- Amis 原生标签覆盖 ---- */
+.cxd-Tag--info,
+.cxd-Tag-info {
+    background: var(--blue-bg) !important;
+    color: var(--blue-primary) !important;
+    border-color: var(--blue-lightest) !important;
+}
+
+/* =====================================================================
+ * 13. 链接
+ * ===================================================================== */
+a,
+.cxd-Link {
+    color: var(--blue-primary) !important;
+    transition: color var(--transition-fast);
+}
+
+a:hover,
+.cxd-Link:hover {
+    color: var(--blue-light) !important;
+    text-decoration: none;
+}
+
+/* =====================================================================
+ * 14. Modal 弹窗
+ * ===================================================================== */
+.cxd-Modal-title {
+    color: var(--blue-darker) !important;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.cxd-Modal-header {
+    border-bottom: 1px solid #e8eaed !important;
+}
+
+.cxd-Modal-footer {
+    border-top: 1px solid #e8eaed !important;
+}
+
+/* =====================================================================
+ * 15. Tabs
+ * ===================================================================== */
+.cxd-Tabs-link.is-active {
+    color: var(--blue-primary) !important;
+    border-bottom: 2px solid var(--blue-primary) !important;
+    font-weight: 600;
+}
+
+.cxd-Tabs-link:hover {
+    color: var(--blue-light) !important;
+}
+
+/* =====================================================================
+ * 16. Loading 动画
+ * ===================================================================== */
+.cxd-Spinner {
+    border-top-color: var(--blue-primary) !important;
+}
+
+/* =====================================================================
+ * 17. 抽屉 / Drawer
+ * ===================================================================== */
+.cxd-Drawer-header {
+    border-bottom: 1px solid #e8eaed !important;
+}
+
+.cxd-Drawer-title {
+    color: var(--blue-darker) !important;
+    font-weight: 600;
+}
+
+/* =====================================================================
+ * 18. 面包屑
+ * ===================================================================== */
+.cxd-Breadcrumb-item {
+    color: var(--blue-primary) !important;
+}
+
+/* =====================================================================
+ * 19. 通知 / Toast
+ * ===================================================================== */
+.cxd-Toast--success {
+    background: #f6ffed !important;
+    border-left: 4px solid #52c41a !important;
+}
+
+.cxd-Toast--error {
+    background: #fff2f0 !important;
+    border-left: 4px solid #ff4d4f !important;
+}
+
+.cxd-Toast--info {
+    background: var(--blue-bg) !important;
+    border-left: 4px solid var(--blue-primary) !important;
+}
+
+/* =====================================================================
+ * 20. CRUD 工具栏区域
+ * ===================================================================== */
+.cxd-Crud-toolbar {
+    background: #fafbfc !important;
+    border-bottom: 1px solid #e8eaed !important;
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+.cxd-Crud-filter {
+    background: #fafbfc !important;
+}
+
+/* =====================================================================
+ * 21. 下拉菜单
+ * ===================================================================== */
+.cxd-Select-option:hover,
+.cxd-DropDown-item:hover {
+    background: var(--blue-bg) !important;
+    color: var(--blue-primary) !important;
+}
+
+.cxd-Select-option.is-active,
+.cxd-DropDown-item.is-active {
+    background: var(--blue-bg) !important;
+    color: var(--blue-primary) !important;
+    font-weight: 600;
+}
+
+/* =====================================================================
+ * 22. 页面标题
+ * ===================================================================== */
+.cxd-Page-title {
+    color: var(--blue-darker) !important;
+    font-weight: 700;
+}
+
+.cxd-Page-subTitle {
+    color: #888 !important;
+}
+
+/* =====================================================================
+ * 23. 滚动条美化（WebKit 浏览器）
+ * ===================================================================== */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--blue-lightest);
+    border-radius: 10px;
+    transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blue-light);
+}
+
+/* =====================================================================
+ * 24. 响应式小屏适配
+ * ===================================================================== */
+@media (max-width: 768px) {
+    .cxd-Layout-headerBar,
+    .cxd-App-header {
+        background: linear-gradient(135deg, #002766 0%, #1890ff 100%) !important;
+    }
+}
